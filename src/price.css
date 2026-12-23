@@ -1,0 +1,31 @@
+.exchange-price { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; max-width: 100%; vertical-align: middle; font: inherit; letter-spacing: inherit; }
+.exchange-amount { font: inherit; color: inherit; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-exchange-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 23px; width: 23px; height: 23px; padding: 0; border: 1px solid #dce8dc; border-radius: 5px; background: #f5f9f1; color: #759363; cursor: pointer; }
+.price-exchange-button:hover { background: #e5f0dd; color: #376c43; border-color: #b9d2af; }
+.price-exchange-button[aria-pressed="true"] { border-color: #88b394; background: #e4f1e6; color: #22613d; }
+.price-exchange-button:disabled { cursor: not-allowed; opacity: .35; }
+.exchange-unit { font-family: 'DM Sans', sans-serif; font-size: 9px; color: #8d9c83; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.market-value > .exchange-price { justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
+.market-value > .exchange-price > .exchange-unit { flex-basis: 100%; font-size: 10px; }
+.market-value > .exchange-price .price-exchange-button { margin-left: 3px; }
+.market-card:not(.fx-card) .market-value > .exchange-price { flex-basis: auto; font-family: Manrope, sans-serif; font-size: inherit; color: inherit; font-weight: inherit; letter-spacing: inherit; }
+.market-value > .market-price-basis { flex-basis: 100%; font-family: 'DM Sans', sans-serif; color: #8e9d85; font-size: 9px; font-weight: 400; letter-spacing: 0; }
+.price-toggle-note { display: flex; align-items: center; gap: 7px; margin: 13px 0 0; color: #85977a; font-size: 10px; line-height: 1.8; }
+.materials-panel td .exchange-price { gap: 4px; }
+.materials-panel td .price-exchange-button { flex-basis: 20px; width: 20px; height: 23px; }
+.summary-lines strong .exchange-price { gap: 4px; }
+.summary-lines strong .price-exchange-button { flex-basis: 20px; width: 20px; height: 21px; }
+.cif-total > strong .exchange-price, .landed-total > strong .exchange-price, .payment-card strong .exchange-price { flex-wrap: wrap; justify-content: flex-start; }
+.cif-total > strong .exchange-amount { white-space: normal; overflow-wrap: anywhere; }
+.freight-surcharge-scroll .exchange-price { justify-content: flex-start; }
+@media screen and (max-width: 520px) {
+  .price-toggle-note { font-size: 9px; align-items: flex-start; }
+  .price-toggle-note svg { flex-shrink: 0; margin-top: 3px; }
+  .price-exchange-button { min-height: 28px; min-width: 26px; }
+  .materials-panel td .price-exchange-button { min-width: 26px; }
+  .summary-lines strong .price-exchange-button { min-width: 26px; }
+  .freight-price > strong .exchange-price { flex-wrap: wrap; justify-content: flex-start; gap: 4px; }
+}
+@media print {
+  .price-exchange-button, .price-toggle-note { display: none !important; }
+}

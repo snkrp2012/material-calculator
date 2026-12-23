@@ -1,0 +1,80 @@
+.freight-panel { margin-bottom: 23px; padding: 20px; }
+.freight-heading { display: flex; align-items: flex-start; gap: 11px; }
+.freight-heading > div { flex: 1; min-width: 0; }
+.freight-heading h2 { font-family: Manrope, sans-serif; font-size: 14px; letter-spacing: -.3px; color: #355c46; }
+.freight-heading p { font-size: 10px; color: #7d8d7f; line-height: 1.8; margin-top: 5px; max-width: 660px; }
+.freight-status { flex-shrink: 0; border: 1px solid #eee1c7; background: #fcf7ec; color: #a48d61; font-size: 9px; border-radius: 4px; padding: 5px 7px; }
+.freight-prices { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 13px; margin: 18px 0 14px; }
+.freight-price-card { min-width: 0; border: 1px solid #e3eade; background: #fafcf8; border-radius: 7px; padding: 15px; }
+.freight-price-card > div { display: flex; align-items: center; gap: 7px; color: #8ca17a; }
+.freight-price-card h3 { font-size: 11px; color: #5d7851; font-weight: 550; }
+.freight-price-card > div > span { margin-left: auto; font-size: 8px; border: 1px solid #e2e9da; padding: 3px 4px; border-radius: 3px; color: #94a184; }
+.freight-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin: 12px 0 8px; }
+.freight-price > small { font-size: 10px; color: #91a281; }
+.freight-price > strong { font-family: Manrope, sans-serif; font-size: 24px; color: #4a713b; font-weight: 750; letter-spacing: -.5px; }
+.freight-price > span { font-size: 9px; color: #8c9c7c; }
+.freight-original { font-size: 9px; line-height: 1.8; color: #8c9d7e; }
+.freight-lcl .freight-price > strong { font-size: 20px; color: #8d9a80; }
+.freight-disclaimer { display: flex; align-items: flex-start; gap: 8px; color: #aa946c; font-size: 10px; line-height: 1.85; border: 1px solid #f0e7d5; border-radius: 6px; background: #fdfaf3; padding: 11px 12px; }
+.freight-disclaimer > svg { flex-shrink: 0; margin-top: 2px; }
+.freight-disclaimer strong { font-weight: 600; }
+.freight-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 15px; }
+.freight-actions > div { display: flex; flex-wrap: wrap; gap: 14px; }
+.freight-actions a { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #6c8860; }
+.freight-applied { font-size: 9px; color: #8c9a81; margin-left: auto; }
+.freight-applied > strong { font-weight: 550; color: #6e855d; }
+.freight-no-auto { font-size: 9px; color: #92a084; line-height: 1.8; margin-top: 13px; }
+.freight-validity { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 18px; margin: 16px 0 6px; font-size: 10px; color: #819176; }
+.freight-validity strong { font-weight: 550; color: #647f56; }
+.freight-validity .text-button { margin-left: auto; font-size: 10px; }
+.within-dates { color: #63864e; }
+.outside-dates { color: #b18a50; }
+.freight-fetch-error { color: #af9061; font-size: 10px; line-height: 1.8; margin-top: 12px; }
+.freight-surcharges { margin: 2px 0 15px; border: 1px solid #e6ecdf; border-radius: 6px; background: #fbfcf9; }
+.freight-surcharges summary { cursor: pointer; padding: 12px 14px; color: #6b875b; font-size: 11px; font-weight: 550; }
+.freight-surcharges > p { margin: 0 14px 12px; font-size: 10px; color: #91a17f; line-height: 1.8; }
+.freight-surcharge-scroll { overflow: auto; }
+.freight-surcharge-scroll table { min-width: 600px; width: 100%; text-align: left; }
+.freight-surcharge-scroll th { padding: 11px 14px; font-size: 9px; background: #f2f6ec; color: #839771; }
+.freight-surcharge-scroll td { padding: 11px 14px; font-size: 10px; color: #6f895e; }
+.freight-surcharge-scroll td:last-child { font-size: 9px; color: #9aa78d; }
+@media screen and (max-width: 1100px) {
+  .freight-heading { flex-wrap: wrap; }
+  .freight-status { margin-left: 45px; }
+  .freight-price-card { padding: 12px; }
+  .freight-price-card h3 { font-size: 10px; }
+  .freight-price > strong { font-size: 21px; }
+  .freight-price > span { flex-basis: 100%; }
+  .freight-actions > div { flex-basis: 100%; }
+  .freight-applied { margin-left: 0; flex: 1; }
+}
+@media screen and (max-width: 520px) {
+  .freight-panel { padding: 16px 13px; margin-bottom: 18px; }
+  .freight-heading { gap: 9px; }
+  .freight-heading h2 { font-size: 12px; line-height: 1.8; }
+  .freight-heading p { font-size: 9px; }
+  .freight-status { margin-left: 43px; font-size: 8px; }
+  .freight-prices { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 15px; }
+  .freight-price-card { padding: 12px 10px; }
+  .freight-price-card > div { flex-wrap: wrap; gap: 5px; }
+  .freight-price-card h3 { font-size: 10px; }
+  .freight-price-card > div > span { font-size: 7px; }
+  .freight-price-card > div > svg { width: 13px; }
+  .freight-price > strong { font-size: 20px; }
+  .freight-original { font-size: 8px; }
+  .freight-lcl { grid-column: span 2; }
+  .freight-lcl .freight-price { margin: 9px 0 4px; }
+  .freight-lcl .freight-price > strong { font-size: 16px; }
+  .freight-disclaimer { font-size: 9px; padding: 10px; }
+  .freight-actions a { font-size: 9px; }
+  .freight-actions > div { gap: 10px; }
+  .freight-applied { font-size: 8px; }
+  .freight-no-auto { font-size: 8px; }
+  .freight-prices > .freight-price-card:last-child { grid-column: span 2; }
+  .freight-validity { gap: 8px 12px; font-size: 9px; line-height: 1.8; }
+  .freight-validity .text-button { margin-left: 0; font-size: 9px; }
+  .freight-surcharges summary { font-size: 10px; line-height: 1.7; }
+}
+@media print {
+  .freight-panel { display: none; }
+}

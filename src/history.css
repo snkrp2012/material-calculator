@@ -1,0 +1,86 @@
+.history-page { margin-top: 25px; }
+.history-intro { display: flex; align-items: center; justify-content: space-between; gap: 17px; margin-bottom: 20px; }
+.history-intro > div:first-child { display: flex; align-items: center; gap: 12px; }
+.history-intro h2 { font-family: Manrope, sans-serif; font-size: 17px; letter-spacing: -.4px; color: #40684d; }
+.history-intro p { margin-top: 7px; font-size: 11px; line-height: 1.8; color: #8a9a7e; }
+.history-actions { display: flex; gap: 9px; }
+.history-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.history-metrics article { padding: 19px; }
+.history-metrics svg { color: #8ca579; display: block; margin-bottom: 13px; }
+.history-metrics small { display: block; font-size: 8px; letter-spacing: .8px; color: #96a88a; }
+.history-metrics strong { display: block; font-family: Manrope, sans-serif; font-size: 21px; letter-spacing: -.5px; color: #527943; margin: 10px 0 7px; }
+.history-metrics p { font-size: 9px; line-height: 1.8; color: #a0ae95; }
+.history-controls { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid #e7edde; flex-wrap: wrap; }
+.history-controls label { display: grid; gap: 7px; font-size: 9px; color: #94a383; }
+.history-controls select { font-size: 11px; color: #6c8b5b; background: #fff; border: 1px solid #dfe9d6; padding: 9px 10px; border-radius: 5px; }
+.history-controls select:disabled { opacity: .6; }
+.history-ranges { display: flex; border: 1px solid #e4ebdc; border-radius: 6px; padding: 3px; background: #f8faf5; }
+.history-ranges button { font-size: 10px; padding: 8px 9px; border-radius: 4px; color: #91a27f; white-space: nowrap; }
+.history-ranges button[aria-pressed="true"] { background: #fff; color: #527e41; box-shadow: 0 1px 5px #5a744a15; font-weight: 600; }
+.history-controls > .icon-button { margin-bottom: 4px; }
+.history-chart-heading { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 23px 23px 0; }
+.history-chart-heading h3 { font-family: Manrope, sans-serif; font-size: 15px; color: #5c7e4d; }
+.history-chart-heading p { font-size: 10px; color: #9aab8c; margin-top: 8px; line-height: 1.8; }
+.history-chart-heading > div:last-child { text-align: right; }
+.history-chart-heading small { font-size: 9px; display: block; color: #a0ae92; }
+.history-chart-heading strong { display: block; margin-top: 9px; font-size: 20px; color: #527e41; font-family: Manrope, sans-serif; }
+.history-chart { margin: 14px 14px 0; }
+.history-chart svg { display: block; width: 100%; height: auto; min-height: 155px; }
+.history-grid-line { stroke: #e8edde; stroke-width: 1; stroke-dasharray: 4 4; }
+.history-axis-label { fill: #9bad8c; font: 10px 'DM Sans', sans-serif; }
+.history-chart-line { stroke: #6b9960; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.history-chart-dot { fill: #5d9255; stroke: #fff; stroke-width: 2; }
+.history-chart figcaption { font-size: 9px; color: #9eae8d; padding: 0 12px 19px; line-height: 1.8; }
+.history-chart-empty { text-align: center; padding: 43px 20px; color: #93a680; }
+.history-chart-empty h3 { font-family: Manrope, sans-serif; font-size: 15px; margin-top: 12px; color: #789963; }
+.history-chart-empty p { font-size: 11px; margin-top: 10px; line-height: 1.9; color: #a0af90; }
+.history-table-scroll { overflow: auto; border-top: 1px solid #e8eedf; }
+.history-table-scroll table { width: 100%; min-width: 760px; text-align: left; }
+.history-table-scroll th { padding: 14px 20px; font-size: 9px; letter-spacing: .1px; color: #8ea17c; background: #f8faf4; }
+.history-table-scroll td { padding: 15px 20px; font-size: 11px; color: #789368; }
+.history-table-scroll td:nth-child(2) { font-size: 10px; }
+.history-table-scroll td small { display: block; font-size: 9px; line-height: 1.8; color: #a0ae91; margin-top: 4px; }
+.history-table-scroll td a { display: inline-flex; align-items: center; gap: 4px; color: #70945c; font-size: 10px; }
+.history-no-data { color: #afbaa3; font-size: 10px; font-weight: 400; }
+.history-rate { font-size: 11px; color: #6d8f58; font-variant-numeric: tabular-nums; }
+.history-table-empty { padding: 27px; text-align: center; font-size: 11px; color: #a3b196; }
+.history-explanation { font-size: 10px; margin-top: 20px; line-height: 1.9; }
+.history-explanation strong { font-size: 11px; color: #819c6d; font-weight: 600; }
+.history-explanation p { margin-top: 8px; }
+@media screen and (max-width: 1100px) {
+  .history-intro { flex-wrap: wrap; }
+  .history-metrics strong { font-size: 17px; }
+  .history-metrics article { padding: 16px; }
+  .history-ranges { order: 4; width: 100%; justify-content: space-around; }
+  .history-chart-heading { padding: 19px 18px 0; }
+}
+@media screen and (max-width: 520px) {
+  .history-page { margin-top: 20px; }
+  .history-intro h2 { font-size: 14px; }
+  .history-intro p { font-size: 10px; }
+  .history-actions { width: 100%; }
+  .history-actions .button { flex: 1; font-size: 9px; gap: 5px; padding: 9px; }
+  .history-metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .history-metrics article { padding: 15px 12px; }
+  .history-metrics article:last-child { grid-column: span 2; }
+  .history-metrics small { font-size: 7px; line-height: 1.8; }
+  .history-metrics strong { font-size: 16px; }
+  .history-controls { gap: 10px; padding: 15px 12px; }
+  .history-controls label { font-size: 8px; }
+  .history-controls select { font-size: 10px; padding: 9px 7px; max-width: 182px; }
+  .history-ranges button { font-size: 9px; padding: 8px 7px; }
+  .history-chart-heading { flex-wrap: wrap; padding: 18px 14px 0; }
+  .history-chart-heading h3 { font-size: 14px; }
+  .history-chart-heading p { font-size: 9px; }
+  .history-chart-heading > div:last-child { text-align: left; }
+  .history-chart-heading strong { font-size: 19px; }
+  .history-chart { margin: 12px 6px 0; }
+  .history-chart figcaption { font-size: 8px; }
+  .history-explanation { font-size: 9px; }
+}
+@media print {
+  .history-actions, .history-controls { display: none; }
+  .history-metrics { display: flex; }
+  .history-table-scroll { overflow: visible; }
+  .history-table-scroll table { min-width: 0; }
+}

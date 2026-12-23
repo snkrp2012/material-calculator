@@ -1,0 +1,127 @@
+/* Keep the spreadsheet compact without sacrificing legibility. */
+.market-card:not(.fx-card) .market-value { flex-wrap: wrap; white-space: normal; }
+.market-card:not(.fx-card) .market-value > span { flex-basis: 100%; }
+.summary-hint { margin-bottom: 12px; }
+.formula { overflow-wrap: anywhere; }
+.toggle { position: relative; }
+.toggle input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+@media screen {
+  .breadcrumb { font-size: 12px; }
+  .local-status { font-size: 10px; }
+  .page-heading p { font-size: 12px; }
+  .button { font-size: 11px; }
+  .button.compact { font-size: 10px; }
+  .section-overline { font-size: 9px; }
+  .overline-note, .section-overline .text-button { font-size: 9px; }
+  .market-card h3 { font-size: 13px; }
+  .market-card-top p { font-size: 9px; color: #809087; }
+  .market-value { font-size: 28px; }
+  .market-value > span { font-size: 10px; }
+  .data-badge { font-size: 8px; }
+  .market-card-bottom, .market-card-bottom a { font-size: 9px; }
+  .route-title strong, .port strong { font-size: 12px; }
+  .route-title small, .port small { font-size: 10px; }
+  .route-line > span { font-size: 9px; }
+  .panel-title h2 { font-size: 16px; }
+  .panel-title h2 > span { font-size: 9px; }
+  .panel-title p { font-size: 10px; }
+  .table-tabs { font-size: 10px; }
+  .table-unit { font-size: 9px; }
+  .search { width: 165px; }
+  .search input { font-size: 10px; }
+  .table-scroll table { min-width: 760px; font-size: 11px; }
+  th { font-size: 8px; letter-spacing: .3px; }
+  th small { font-size: 8px; }
+  td { padding: 17px 7px; }
+  td.row-number { font-size: 9px; }
+  .material-name { font-size: 10px; }
+  .material-cell small { font-size: 8px; color: #879780; }
+  .row-actions .icon-button { width: 23px; height: 30px; }
+  .row-actions svg { width: 13px; height: 13px; }
+  .table-total { font-size: 10px; }
+  .table-total strong { font-size: 19px; }
+  .table-footnote { font-size: 9px; color: #82927a; }
+  .summary-heading h2 { font-size: 14px; }
+  .currency-switch { font-size: 10px; }
+  .currency-switch select { font-size: 10px; }
+  .summary-lines > div, .summary-lines.taxes > div { font-size: 11px; }
+  .summary-lines strong, .summary-lines.taxes strong { font-size: 11px; }
+  .summary-hint { font-size: 9px; }
+  .cif-total > div { font-size: 11px; }
+  .cif-total > small { font-size: 8px; }
+  .landed-label h3 { font-size: 11px; }
+  .landed-label > span { font-size: 8px; }
+  .landed-total > span { font-size: 11px; }
+  .duty-note { font-size: 9px; color: #8f9d82; }
+  .summary-settings { font-size: 10px; }
+  .summary-lines em { font-size: 8px; }
+  .payment-card small { font-size: 8px; }
+  .payment-card p { font-size: 9px; }
+  .trust-note, .print-button { font-size: 9px; }
+  .adjustment-preview h3, .section-title h3 { font-size: 12px; }
+  .adjustment-preview p { font-size: 10px; }
+  .adjustment-preview .text-button { font-size: 10px; }
+  .terms-grid small { font-size: 8px; }
+  .terms-grid p { font-size: 10px; }
+  .terms-disclaimer { font-size: 9px; }
+  .pill { font-size: 8px; }
+  .page-footer { font-size: 9px; }
+  .sidebar nav button { font-size: 12px; }
+  .workspace strong { font-size: 11px; }
+  .workspace small { font-size: 10px; }
+  .source-item p, .source-explainer p, .source-explainer ol { font-size: 12px; }
+  .source-item h3 { font-size: 14px; }
+  .source-item a, .source-item small { font-size: 11px; }
+  .source-explainer .notice { font-size: 11px; }
+  .adjustment-body .notice, .use-benchmarks p { font-size: 11px; }
+  .adjustment-input-row strong { font-size: 12px; }
+  .adjustment-input-row small, .adjustment-input-head { font-size: 9px; }
+  .formula, .formula-panel dl { font-size: 11px; }
+  .formula-panel > p { font-size: 11px; }
+}
+@media screen and (min-width: 761px) and (max-width: 1100px) {
+  .sidebar nav button { font-size: 10px; }
+  .workspace strong { font-size: 9px; }
+  .market-value { font-size: 23px; }
+  .market-card h3 { font-size: 11px; }
+  .market-card-top p { font-size: 8px; }
+  .market-card-bottom, .market-card-bottom a { font-size: 8px; }
+}
+@media screen and (max-width: 520px) {
+  .breadcrumb { font-size: 10px; }
+  .button.compact { font-size: 9px; }
+  .market-card h3 { font-size: 11px; }
+  .market-card-top p { font-size: 7px; }
+  .market-value { font-size: 23px; }
+  .market-value > span { font-size: 8px; }
+  .market-card-bottom, .market-card-bottom a { font-size: 7px; }
+  .section-overline { font-size: 8px; }
+  .section-overline .text-button { font-size: 8px; }
+  .route-title strong, .port strong { font-size: 9px; }
+  .port small { font-size: 8px; }
+  .route-line > span { font-size: 0; }
+  .panel-title h2 { font-size: 13px; }
+  .panel-title p { font-size: 9px; }
+  .panel-title h2 > span { font-size: 8px; }
+  .table-total { font-size: 8px; }
+  .table-total strong { font-size: 17px; }
+  .table-footnote { font-size: 9px; }
+  .adjustment-preview h3, .section-title h3 { font-size: 11px; }
+  .adjustment-preview p { font-size: 9px; }
+  .terms-grid small { font-size: 8px; }
+  .terms-grid p { font-size: 10px; }
+  .pill { font-size: 6px; }
+  .source-item h3 { font-size: 12px; }
+  .source-item a { font-size: 10px; }
+  .adjustment-input-head { font-size: 7px; }
+  .adjustment-input-row strong { font-size: 10px; }
+  .adjustment-input-row small { font-size: 8px; }
+  .formula { font-size: 10px; }
+}

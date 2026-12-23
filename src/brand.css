@@ -1,0 +1,192 @@
+/* SNKRP Electric: sampled logo blue, electric yellow, and white. */
+:root {
+  --brand-blue: #2101d1;
+  --brand-blue-dark: #19009e;
+  --brand-yellow: #f2cc00;
+  --brand-soft: #f0edff;
+  --brand-line: #ded9f3;
+  --brand-text: #25223f;
+  --brand-muted: #726f87;
+  /* Preserve the existing component token API. */
+  --green: var(--brand-blue);
+  --green-dark: var(--brand-blue-dark);
+  --ink: var(--brand-text);
+  --muted: var(--brand-muted);
+  --border: #e5e2ef;
+  color: var(--brand-text);
+  background: #f7f7fc;
+}
+
+.brand { justify-content: center; margin: -12px 0 22px; }
+.brand img { display: block; width: 156px; max-width: 100%; height: auto; }
+.mobile-logo { display: none; }
+.sidebar { overflow-y: auto; }
+.sidebar-bottom { padding-top: 12px; }
+.sidebar-guide { margin-top: 25px; flex-shrink: 0; }
+.topbar { border-top: 3px solid var(--brand-blue); }
+
+h1, .modal-head h2, .material-name, .quantity-cell, td.subtotal,
+.summary-heading h2, .landed-label h3, .landed-total > span,
+.form-heading, .adjustment-input-row strong, .use-benchmarks h3,
+.formula-panel h2, .source-explainer h2, .source-item h3,
+.freight-heading h2, .freight-price-card h3, .history-intro h2,
+.history-chart-heading h3 { color: var(--brand-text); }
+
+a, .text-button, .footer-brand, .workspace-icon, .section-title,
+.section-title h3, .summary-lines strong, .landed-total > strong,
+.payment-card strong, .formula-panel dt, .source-item a,
+.freight-price > strong, .freight-actions a, .freight-applied > strong,
+.freight-validity strong, .freight-surcharges summary,
+.history-metrics strong, .history-chart-heading strong,
+.history-table-scroll td a, .history-rate, .history-explanation strong,
+.within-dates { color: var(--brand-blue); }
+
+a:hover, .text-button:hover { color: var(--brand-blue-dark); }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, .toggle input:focus-visible + span {
+  outline-color: #9c8cf0;
+}
+.input-wrap:focus-within { outline-color: #9c8cf0; }
+
+.workspace, .route-chip, thead, .table-total, .summary-settings,
+.adjustment-input-row input, .freight-price-card, .freight-surcharges,
+.history-ranges, .history-table-scroll th, .freight-surcharge-scroll th {
+  background: #f8f7fd;
+  border-color: var(--brand-line);
+}
+nav button:hover, .icon-button:hover, .button:hover {
+  background: #f5f3ff;
+  border-color: var(--brand-line);
+  color: var(--brand-blue);
+}
+nav button.active {
+  background: var(--brand-soft);
+  color: var(--brand-blue);
+  box-shadow: inset 3px 0 var(--brand-yellow);
+}
+.nav-count, .pale-icon, .adjustment-symbol, .formula-icon,
+.payment-card .pale-icon, .fx-icon {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+  color: var(--brand-blue);
+}
+.button.primary { color: white; box-shadow: 0 2px 4px #2101d11a; }
+.button.primary:hover { color: white; }
+.sidebar-guide {
+  background: linear-gradient(135deg, #f6f4ff, #eeebff);
+  border-color: var(--brand-line);
+}
+.guide-icon { color: var(--brand-blue); border-color: var(--brand-line); }
+.sidebar-guide button, .guide-route { color: var(--brand-blue); }
+.guide-route span { border-color: var(--brand-line); }
+.guide-route i { border-color: #c7beef; }
+.profile > span:first-child, .avatar {
+  background: var(--brand-soft);
+  color: var(--brand-blue);
+  box-shadow: 0 0 0 1px var(--brand-line);
+}
+.eyebrow > span { background: var(--brand-yellow); }
+.eyebrow { color: var(--brand-blue); }
+.cif-total {
+  background: linear-gradient(120deg, #efebff, #f8f6ff);
+  border-color: #d6cdf9;
+  border-left: 4px solid var(--brand-blue);
+}
+.cif-total > div, .cif-total > strong { color: var(--brand-blue); }
+.cif-total > div > span {
+  background: white;
+  border-color: var(--brand-line);
+  color: var(--brand-blue);
+}
+.adjustment-preview, .payment-card, .adjustment-result, .notice:not(.amber) {
+  background: #f3f0ff;
+  border-color: var(--brand-line);
+}
+.adjustment-preview h3, .adjustment-preview .text-button,
+.adjustment-result > strong { color: var(--brand-blue); }
+.formula { background: #f7f5ff; border-color: var(--brand-line); color: #51447d; }
+.price-exchange-button {
+  background: #f5f3ff;
+  border-color: var(--brand-line);
+  color: var(--brand-blue);
+}
+.price-exchange-button:hover, .price-exchange-button[aria-pressed="true"] {
+  background: #e9e3ff;
+  border-color: #b5a5f5;
+  color: var(--brand-blue-dark);
+}
+.history-ranges button[aria-pressed="true"] { color: var(--brand-blue); }
+.history-chart-line { stroke: var(--brand-blue); }
+.history-chart-dot { fill: var(--brand-blue); }
+.history-grid-line { stroke: var(--brand-line); }
+.history-axis-label { fill: var(--brand-muted); }
+.toast { background: var(--brand-blue-dark); color: white; }
+.toast > button { color: #ddd5ff; }
+.overlay { background: #17103766; }
+.nav-backdrop { background: #17103755; }
+
+/* Neutral supporting text keeps the brand palette consistent across tabs. */
+.workspace small, .nav-label, nav button, .sidebar-guide p,
+.sidebar-bottom > button, .profile small, .breadcrumb, .breadcrumb strong,
+.local-status, .icon-button, .page-heading p, .section-overline,
+.overline-note, .section-overline .text-button, .market-card-top p,
+.market-card-bottom, .market-card-bottom a, .market-value > span,
+.route-title small, .port small, .route-line, .route-chip,
+.panel-title p, .panel-title h2 > span, .table-unit, .search,
+.search input, th, th small, td, td.row-number, .material-cell small,
+.muted, .table-total, .table-footnote, .adjustment-preview p,
+.terms-grid small, .terms-grid p, .terms-grid strong, .terms-disclaimer,
+.pill, .currency-switch, .currency-switch select, .summary-lines > div,
+.summary-hint, .cif-total > small, .summary-lines em, .duty-note,
+.summary-settings, .payment-card small, .payment-card p,
+.trust-note, .trust-note svg, .print-button, .page-footer,
+.modal-head p, .field, .field small, .input-wrap em,
+.notice:not(.amber), .small, .delete-description, .toggle,
+.adjustment-input-head, .adjustment-input-row small, .use-benchmarks p,
+.formula-panel dd, .formula-panel > p, .adjustment-result > small,
+.source-number, .source-item p, .source-item small,
+.source-explainer p, .source-explainer ol, .exchange-unit,
+.market-value > .market-price-basis, .price-toggle-note,
+.freight-heading p, .freight-price-card > div,
+.freight-price-card > div > span, .freight-price > small,
+.freight-price > span, .freight-original, .freight-lcl .freight-price > strong,
+.freight-applied, .freight-no-auto, .freight-validity,
+.freight-surcharges > p, .freight-surcharge-scroll th,
+.freight-surcharge-scroll td, .freight-surcharge-scroll td:last-child,
+.history-intro p, .history-metrics svg, .history-metrics small,
+.history-metrics p, .history-controls label, .history-controls select,
+.history-ranges button, .history-chart-heading p, .history-chart-heading small,
+.history-chart figcaption, .history-chart-empty, .history-chart-empty h3,
+.history-chart-empty p, .history-table-scroll th, .history-table-scroll td,
+.history-table-scroll td small, .history-no-data, .history-table-empty {
+  color: var(--brand-muted);
+}
+.field input, .field > input, .field select, .adjustment-input-row input {
+  color: var(--brand-text);
+  border-color: var(--brand-line);
+}
+.notice.amber, .freight-disclaimer, .freight-status {
+  background: #fffbed;
+  border-color: #efdfa0;
+  color: #806818;
+}
+.payment-card { border-top: 3px solid var(--brand-yellow); }
+
+@media (max-width: 760px) {
+  .mobile-logo { display: block; width: 43px; height: auto; margin-right: 10px; }
+  .brand img { width: 145px; }
+}
+@media (max-height: 850px) {
+  .sidebar-guide { display: none; }
+}
+
+/* All interface text is black. */
+:root {
+  --brand-text: #000;
+  --brand-muted: #000;
+  --ink: #000;
+  --muted: #000;
+}
+body .app :where(*) { color: #000 !important; }
+body .app input::placeholder { color: #000; opacity: 1; }
+.history-axis-label { fill: #000; }

@@ -1,4 +1,31 @@
 import { Parser } from 'htmlparser2';
+import { snapshot, sources } from '../src/data.js';
+
+let cached;
+let inFlight;
+export async function getMarket() {
+  if (cached && Date.now() - cached.at < 15 * 60 * 1000) return cached.data;
+  if (inFlight) return inFlight;
+  inFlight = (async () => {
+    const data = structuredClone(snapshot);
+    await Promise.all(['aluminum', 'copper', 'fx'].map(async key => {
+      try {
+        if (key === 'fx') {
+          data.fx = { ...snapshot.fx, ...parseRmbRate(await fetchText(sources.fx)), status: 'fetched', source: sources.fx };
+        } else {
+          data[key] = { ...snapshot[key], ...parseHeadline(await fetchText(sources[key]), key), status: 'fetched' };
+        }
+        data[key].fetchedAt = new Date().toISOString();
+      } catch (error) {
+        data[key].error = `${error.message}. Showing the dated reference snapshot, not a live price.`;
+      }
+    }));
+    data.checkedAt = new Date().toISOString();
+    cached = { at: Date.now(), data };
+    return data;
+  })();
+  try { return await inFlight; } finally { inFlight = null; }
+}
 
 function visibleTextFromHtml(html) {
   let visibleText = '';

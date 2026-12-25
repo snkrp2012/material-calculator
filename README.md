@@ -28,8 +28,18 @@ Open **http://localhost:3001**. Set `PORT` to change the production port. Deploy
 
 ## Deployment
 
-The deployment files support a single Node service with persistent price history.
-Nothing is published automatically.
+### Netlify
+
+Connect the repository to Netlify and deploy from the project root. `netlify.toml`
+sets Node 24, `npm run build`, the `dist` publish directory and the functions
+directory. Uploading `dist` alone omits the API and hourly job.
+
+Check `/api/health` for `{"ok":true}` and `/api/history` for JSON observations.
+The production deploy collects hourly and **Save latest prices** collects on demand.
+Netlify Blobs stores public prices across deploys. An empty store starts with
+the 12 public observations from December 22–23, 2026 in `server/history-seed.json`.
+The local `data/price-history.json` stays separate. Only successful provider
+responses add observations. Check the `collect-prices` function logs for failures.
 
 ### Docker Compose (recommended)
 

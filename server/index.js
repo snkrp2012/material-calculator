@@ -1,8 +1,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { snapshot, sources } from '../src/data.js';
-import { fetchText, parseHeadline, parseRmbRate } from './market.js';
+import { getMarket } from './market.js';
 import { getFreightListing } from './freight.js';
 import { createHistoryStore } from './history.js';
 
@@ -26,31 +25,6 @@ let collectionWarnings = [];
 async function saveHistory(action) {
   try { await action(); historyError = ''; }
   catch (error) { historyError = error.message; console.warn('Price history:', error.message); }
-}
-let cached;
-let inFlight;
-async function getMarket() {
-  if (cached && Date.now() - cached.at < 15 * 60 * 1000) return cached.data;
-  if (inFlight) return inFlight;
-  inFlight = (async () => {
-    const data = structuredClone(snapshot);
-    await Promise.all(['aluminum', 'copper', 'fx'].map(async key => {
-      try {
-        if (key === 'fx') {
-          data.fx = { ...snapshot.fx, ...parseRmbRate(await fetchText(sources.fx)), status: 'fetched', source: sources.fx };
-        } else {
-          data[key] = { ...snapshot[key], ...parseHeadline(await fetchText(sources[key]), key), status: 'fetched' };
-        }
-        data[key].fetchedAt = new Date().toISOString();
-      } catch (error) {
-        data[key].error = `${error.message}. Showing the dated reference snapshot, not a live price.`;
-      }
-    }));
-    data.checkedAt = new Date().toISOString();
-    cached = { at: Date.now(), data };
-    return data;
-  })();
-  try { return await inFlight; } finally { inFlight = null; }
 }
 app.get('/api/market', async (_req, res) => {
   try {

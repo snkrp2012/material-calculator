@@ -10,24 +10,41 @@ const isoDay = value => {
 /** Server-side price observations only; never stores user quotations or API keys. */
 export function createHistoryStore(file, clock = () => new Date()) {
   let document;
+  return createObservationStore({
+    async read() {
+      if (document) return document;
+      try { return document = JSON.parse(await readFile(file, 'utf8')); }
+      catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        return document = { version: 1, startedAt: clock().toISOString(), updatedAt: null, observations: [] };
+      }
+    },
+    async write(next) {
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file + '.tmp', JSON.stringify(next, null, 2) + '\n', { encoding: 'utf8', mode: 0o600 });
+      await rename(file + '.tmp', file);
+      document = next;
+      return true;
+    },
+  }, clock);
+}
+
+export function createObservationStore(storage, clock = () => new Date()) {
   let queue = Promise.resolve();
   const now = () => clock().toISOString();
   async function load() {
-    if (document) return document;
     try {
-      const parsed = JSON.parse(await readFile(file, 'utf8'));
+      const parsed = await storage.read();
       if (parsed.version !== 1 || !isoDay(parsed.startedAt) || !Array.isArray(parsed.observations)
         || parsed.observations.some(row => !seriesIds.has(row.series) || !Number.isFinite(row.value) || row.value <= 0
           || !/^\d{4}-\d{2}-\d{2}$/.test(row.day) || isoDay(row.observedAt) !== row.day
           || !['USD', 'CNY'].includes(row.currency) || typeof row.source !== 'string')) {
         throw new Error('Invalid history document');
       }
-      document = parsed;
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw new Error('Saved price history could not be read. Existing data has not been overwritten.');
-      document = { version: 1, startedAt: now(), updatedAt: null, observations: [] };
+      return parsed;
+    } catch (cause) {
+      throw new Error('Saved price history could not be read. Existing data has not been overwritten.', { cause });
     }
-    return document;
   }
   function serial(action) {
     const pending = queue.then(action);
@@ -39,7 +56,7 @@ export function createHistoryStore(file, clock = () => new Date()) {
     return source?.status === 'fetched' && typeof source.source === 'string' && isoDay(source.fetchedAt) === day;
   }
   function save(build) {
-    return serial(async () => {
+    return serial(async function attempt(retries = 4) {
       const current = await load();
       const day = now().slice(0, 10);
       const incoming = build(day).filter(row => Number.isFinite(row.value) && row.value > 0);
@@ -58,17 +75,21 @@ export function createHistoryStore(file, clock = () => new Date()) {
         ...current, updatedAt: now(),
         observations: [...records.values()].sort((a, b) => a.day.localeCompare(b.day) || a.series.localeCompare(b.series)),
       };
-      await mkdir(path.dirname(file), { recursive: true });
-      // One write queue, atomic replacement. A failed write never replaces old data.
-      await writeFile(file + '.tmp', JSON.stringify(next, null, 2) + '\n', { encoding: 'utf8', mode: 0o600 });
-      await rename(file + '.tmp', file);
-      document = next;
+      // Another function may have updated the blob since load(). Merge again.
+      if (!await storage.write(next)) {
+        if (retries) return attempt(retries - 1);
+        throw new Error('Concurrent history updates. Please retry.');
+      }
       return structuredClone(next);
     });
   }
   return {
     read: () => serial(async () => structuredClone(await load())),
-    saveMarket: market => save(day => {
+    saveMarket: market => save(day => marketRows(market, day)),
+    saveFreight: listing => save(day => freightRows(listing, day)),
+    saveAll: (market, listing) => save(day => [...marketRows(market, day), ...freightRows(listing, day)]),
+  };
+  function marketRows(market, day) {
       const rows = [];
       for (const series of ['aluminum', 'copper']) {
         const quote = market?.[series];
@@ -82,8 +103,8 @@ export function createHistoryStore(file, clock = () => new Date()) {
         sourceDate: isoDay(market.fx.date), observedAt: market.fx.fetchedAt, source: market.fx.source,
       });
       return rows;
-    }),
-    saveFreight: listing => save(day => {
+  }
+  function freightRows(listing, day) {
       if (!eligible(listing, day)) return [];
       return (listing.rates ?? []).filter(rate => ['20GP', '40GP', '40HQ'].includes(rate.id)).map(rate => ({
         day, series: `freight-${rate.id}`, value: rate.usd, currency: 'USD', unit: 'container',
@@ -91,6 +112,5 @@ export function createHistoryStore(file, clock = () => new Date()) {
         effectiveAt: listing.effectiveAt, expiresAt: listing.expiresAt,
         carrier: listing.carrier, via: listing.via,
       }));
-    }),
-  };
+  }
 }

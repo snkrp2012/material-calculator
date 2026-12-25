@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-22T09:57:34.076Z",
+  "updatedAt": "2026-12-23T06:34:16.328Z",
+  "observations": [
+    {
+      "day": "2026-12-22",
+      "series": "aluminum",
+      "value": 2947.24,
+      "currency": "USD",
+      "unit": "tonne",
+      "sourceDate": "2026-12-22",
+      "observedAt": "2026-12-22T09:57:32.118Z",
+      "source": "https://www.metal.com/aluminum?country_ids=1&currency_type=1"
+    },
+    {
+      "day": "2026-12-22",
+      "series": "copper",
+      "value": 14601.76,
+      "currency": "USD",
+      "unit": "tonne",
+      "sourceDate": "2026-12-22",
+      "observedAt": "2026-12-22T09:57:32.167Z",
+      "source": "https://www.metal.com/copper"
+    },
+    {
+      "day": "2026-12-22",
+      "series": "freight-20GP",
+      "value": 695,
+      "currency": "USD",
+      "unit": "container",
+      "sourceDate": null,
+      "observedAt": "2026-12-22T09:57:34.075Z",
+      "source": "https://en.ufsoo.com/fcl/shanghai-to-sihanoukville-oocl-1294173-7683.html",
+      "effectiveAt": "2026-12-19",
+      "expiresAt": "2027-01-16",
+      "carrier": "OOCL",
+      "via": "SINGAPORE"
+    },
+    {
+      "day": "2026-12-22",
+      "series": "freight-40GP",
+      "value": 1300,
+      "currency": "USD",
+      "unit": "container",
+      "sourceDate": null,
+      "observedAt": "2026-12-22T09:57:34.075Z",
+      "source": "https://en.ufsoo.com/fcl/shanghai-to-sihanoukville-oocl-1294173-7683.html",
+      "effectiveAt": "2026-12-19",
+      "expiresAt": "2027-01-16",
+      "carrier": "OOCL",
+      "via": "SINGAPORE"
+    },
+    {
+      "day": "2026-12-22",
+      "series": "freight-40HQ",
+      "value": 1300,
+      "currency": "USD",
+      "unit": "container",
+      "sourceDate": null,
+      "observedAt": "2026-12-22T09:57:34.075Z",
+      "source": "https://en.ufsoo.com/fcl/shanghai-to-sihanoukville-oocl-1294173-7683.html",
+      "effectiveAt": "2026-12-19",
+      "expiresAt": "2027-01-16",
+      "carrier": "OOCL",
+      "via": "SINGAPORE"
+    },
+    {
+      "day": "2026-12-22",
+      "series": "usd-cny",
+      "value": 6.6944,
+      "currency": "CNY",
+      "unit": "per USD",
+      "sourceDate": "2026-12-22",
+      "observedAt": "2026-12-22T09:57:32.131Z",
+      "source": "https://www.metal.com/rmb-base-exchange-rate"
+    },
+    {
+      "day": "2026-12-23",
+      "series": "aluminum",
+      "value": 2910.91,
+      "currency": "USD",
+      "unit": "tonne",
+      "sourceDate": "2026-12-23",
+      "observedAt": "2026-12-23T06:34:14.699Z",
+      "source": "https://www.metal.com/aluminum?country_ids=1&currency_type=1"
+    },
+    {
+      "day": "2026-12-23",
+      "series": "copper",
+      "value": 14573.97,
+      "currency": "USD",
+      "unit": "tonne",
+      "sourceDate": "2026-12-23",
+      "observedAt": "2026-12-23T06:34:14.505Z",
+      "source": "https://www.metal.com/copper"
+    },
+    {
+      "day": "2026-12-23",
+      "series": "freight-20GP",
+      "value": 695,
+      "currency": "USD",
+      "unit": "container",
+      "sourceDate": null,
+      "observedAt": "2026-12-23T06:34:16.316Z",
+      "source": "https://en.ufsoo.com/fcl/shanghai-to-sihanoukville-oocl-1294173-7683.html",
+      "effectiveAt": "2026-12-19",
+      "expiresAt": "2027-01-16",
+      "carrier": "OOCL",
+      "via": "SINGAPORE"
+    },
+    {
+      "day": "2026-12-23",
+      "series": "freight-40GP",
+      "value": 1300,
+      "currency": "USD",
+      "unit": "container",
+      "sourceDate": null,
+      "observedAt": "2026-12-23T06:34:16.316Z",
+      "source": "https://en.ufsoo.com/fcl/shanghai-to-sihanoukville-oocl-1294173-7683.html",
+      "effectiveAt": "2026-12-19",
+      "expiresAt": "2027-01-16",
+      "carrier": "OOCL",
+      "via": "SINGAPORE"
+    },
+    {
+      "day": "2026-12-23",
+      "series": "freight-40HQ",
+      "value": 1300,
+      "currency": "USD",
+      "unit": "container",
+      "sourceDate": null,
+      "observedAt": "2026-12-23T06:34:16.316Z",
+      "source": "https://en.ufsoo.com/fcl/shanghai-to-sihanoukville-oocl-1294173-7683.html",
+      "effectiveAt": "2026-12-19",
+      "expiresAt": "2027-01-16",
+      "carrier": "OOCL",
+      "via": "SINGAPORE"
+    },
+    {
+      "day": "2026-12-23",
+      "series": "usd-cny",
+      "value": 6.6955,
+      "currency": "CNY",
+      "unit": "per USD",
+      "sourceDate": "2026-12-23",
+      "observedAt": "2026-12-23T06:34:14.180Z",
+      "source": "https://www.metal.com/rmb-base-exchange-rate"
+    }
+  ]
+}

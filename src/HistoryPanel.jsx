@@ -66,11 +66,14 @@ export default function HistoryPanel({ settings, currency, refreshKey }) {
     setError(''); setMessage('');
     try {
       const response = await fetch(collect ? '/api/history/collect' : '/api/history', { method: collect ? 'POST' : 'GET', signal });
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('History API unavailable. Check that the site was deployed with its server functions.');
+      }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'History service unavailable');
       if (data.version !== 1 || !Array.isArray(data.observations)) throw new Error('Unexpected saved-history response');
       setHistory(data);
-      if (collect) setMessage(data.observations.length ? 'Saved the latest available observations. Unavailable sources and fallback snapshots were not added.' : 'No fresh source prices are available yet. No historical prices were invented.');
+      if (collect && !data.collection?.error) setMessage(data.updatedAt !== history?.updatedAt ? 'Saved the latest available observations.' : 'No new observations were added.');
     } catch (e) {
       if (e.name !== 'AbortError') setError(e.message === 'Failed to fetch' ? 'History service is unavailable. Your current quotation is unaffected.' : e.message);
     } finally {
@@ -97,7 +100,7 @@ export default function HistoryPanel({ settings, currency, refreshKey }) {
   }
   return <section className="history-page" aria-label="Saved price history">
     <div className="history-intro">
-      <div><span className="pale-icon"><Database size={20} /></span><div><h2>Your price history starts today</h2><p>Real observations saved on this server. No invented or backfilled past prices.</p></div></div>
+      <div><span className="pale-icon"><Database size={20} /></span><div><h2>Saved price history</h2><p>Latest available observation for each day in UTC.</p></div></div>
       <div className="history-actions">
         <button className="button" onClick={exportHistory} disabled={!history?.observations.length}><ArrowDownToLine size={15} />Export saved history</button>
         <button className="button primary" onClick={() => load(true)} disabled={saving || loading}><Save size={15} />{saving ? 'Saving current prices…' : 'Save latest prices'}</button>
@@ -138,9 +141,9 @@ export default function HistoryPanel({ settings, currency, refreshKey }) {
     </section>
     <div className="notice history-explanation"><CircleHelp size={18} /><div>
       <strong>How recording works</strong>
-      <p>Current public aluminum, copper, SMM USD/CNY and three UFSOO base freight rates are saved on successful refresh. Collection also runs at server startup and hourly while the server is running. Missed days stay empty; this is not a licensed historical feed.</p>
+      <p>Current public aluminum, copper, SMM USD/CNY and three UFSOO base freight rates are saved on successful refresh. Automatic collection runs hourly. Missed days stay empty.</p>
       <p>Yuan history uses the exchange rate saved on the same observed day, never today's rate for old observations. Copper history stores the fetched USD benchmark, not the manually reported ¥97,750 reference; a converted value can differ by a few cents. Quote dates and freight validity are shown separately from observed dates. Freight surcharges are not tracked here.</p>
-      <p>History is stored on this server's disk, not only in your browser. Keep the server data file on persistent storage and export a backup. Provider responses may be cached for 15 minutes.</p>
+      <p>Price history is shared across visitors to this site. Export a CSV to keep a backup. Provider responses may be cached for 15 minutes.</p>
     </div></div>
   </section>;
 }

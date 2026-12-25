@@ -173,7 +173,7 @@ function App() {
   const pageDescription = {
     quotation: 'Build a clearer quotation. From raw metal to your destination.',
     adjustment: 'Understand how metal prices and exchange rates change your quote.',
-    history: 'Saving real observations from today. Earlier days stay empty.',
+    history: 'Compare daily metal prices, exchange rates and freight costs.',
     sources: 'Real references. Transparent assumptions. Better decisions.',
   }[tab];
   return <div className="app">
